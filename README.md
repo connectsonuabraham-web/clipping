@@ -1,7 +1,5 @@
 # Clip Farming
 
-> **Note:** This product is now called Clip Farming (it was ClipKontrast). Internal names such as the `CLIPKONTRAST_*` environment variables, the `clipkontrast` folder, database and cookie names, and the `Start-ClipKontrast-*` script file names are unchanged, so existing installs keep working.
-
 Built and maintained by **connectsonuabraham-web**.
 
 Turn long videos and live streams into captioned vertical clips (Reels / Shorts / TikTok), on your own computer. Free, no sign-in required.
@@ -12,13 +10,13 @@ Turn long videos and live streams into captioned vertical clips (Reels / Shorts 
 
 1. **Download.** Click the green **Code** button above, then **Download ZIP**.
 2. **Unzip** into a short folder path.
-   - **Windows:** Right-click the ZIP, choose **Extract All**, and place the folder at `C:\ClipKontrast`.
+   - **Windows:** Right-click the ZIP, choose **Extract All**, and place the folder at `C:\clipfarming`.
      Do not put it deep inside Desktop or Downloads — Windows can't load the speech model from a very long path.
    - **Mac:** Double-click the ZIP and place the folder in your home folder.
 3. **Start.**
-   - **Windows:** Double-click `Start-ClipKontrast-Windows.bat`.
+   - **Windows:** Double-click `Start-ClipFarming-Windows.bat`.
      If you see "Windows protected your PC", click **More info**, then **Run anyway**.
-   - **Mac:** Right-click `Start-ClipKontrast-Mac.command`, click **Open**, then **Open** again (first time only).
+   - **Mac:** Right-click `Start-ClipFarming-Mac.command`, click **Open**, then **Open** again (first time only).
    - **Linux:** Run `bash start-linux.sh` in a terminal.
 
 The first launch takes 5–10 minutes: the script installs Python, ffmpeg, and other dependencies, and downloads the speech model (~480 MB). After that, the browser opens automatically. Next time, just double-click the same file and the app opens in seconds.
@@ -43,7 +41,7 @@ Then paste a YouTube, Twitch, or Kick link and click **Make clips**.
 | Problem | What to do |
 |---|---|
 | `"winget is not available"` | Install **App Installer** from the Microsoft Store, then run again |
-| `"DLL load failed ... too long"` | Move the folder to `C:\ClipKontrast` and run again |
+| `"DLL load failed ... too long"` | Move the folder to `C:\clipfarming` and run again |
 | Error after Python installs | Close the window and double-click the `.bat` file again |
 | Browser didn't open | Open it yourself: [http://127.0.0.1:8765](http://127.0.0.1:8765) |
 | Mac: `"cannot be opened"` | Right-click, then **Open** (do not double-click) |
@@ -64,7 +62,7 @@ Paste a YouTube, Twitch, or Kick link (or upload a file) and Clip Farming finds 
 - **Live clipping.** Records a stream into a rolling buffer and clips as it happens, using loudness, chat activity, and the transcript.
 - **Workspaces per creator.** Channels, clip settings, posting rules, and an activity log for each creator you clip.
 - **Posting.** Connect YouTube and Instagram in one click through Zernio, then queue or auto-post finished clips with spacing and daily caps (get a key at [zernio.com](https://zernio.com) and put it in `.env` as `ZERNIO_API_KEY` — see `DEPLOY.md`).
-- **No sign-in on your own computer.** It opens straight into the dashboard. On a shared server, switch accounts on (`CLIPKONTRAST_ACCOUNTS=1`) for email or Google sign-in and an admin dashboard.
+- **No sign-in on your own computer.** It opens straight into the dashboard. On a shared server, switch accounts on (`CLIP_FARMING_ACCOUNTS=1`) for email or Google sign-in and an admin dashboard.
 - **Your own AI.** Gemini, OpenAI, Grok, Groq, OpenRouter, Claude, a local model through Ollama, or anything that speaks the OpenAI chat format. No key at all also works: clips are then picked by loudness.
 
 ---
@@ -79,18 +77,18 @@ You need **Python 3.10 or newer** and **ffmpeg**.
 
 Clip Farming detects ffmpeg automatically and tells you in the dashboard if it is missing.
 
-Put Clip Farming in a short folder that stays put: `C:\clipkontrast` on Windows, `~/clipkontrast` on Mac or Linux. Not inside a temporary folder or an AI assistant's workspace.
+Put Clip Farming in a short folder that stays put: `C:\clipfarming` on Windows, `~/clipfarming` on Mac or Linux. Not inside a temporary folder or an AI assistant's workspace.
 
 **Windows:**
 ```
-git clone https://github.com/connectsonuabraham-web/clipping C:\clipkontrast
-cd C:\clipkontrast
+git clone https://github.com/connectsonuabraham-web/clipping C:\clipfarming
+cd C:\clipfarming
 ```
 
 **Mac / Linux:**
 ```
-git clone https://github.com/connectsonuabraham-web/clipping ~/clipkontrast
-cd ~/clipkontrast
+git clone https://github.com/connectsonuabraham-web/clipping ~/clipfarming
+cd ~/clipfarming
 ```
 
 ```
@@ -113,12 +111,12 @@ Clip Farming needs a chat model that can return JSON. The easy way is in the das
 If you prefer a file (or run a server), the same settings go in `.env`:
 
 ```
-CLIPKONTRAST_AI_PROVIDER=gemini
-CLIPKONTRAST_AI_MODELS=gemini-2.5-flash
-CLIPKONTRAST_AI_KEY=your-key-here
+CLIP_FARMING_AI_PROVIDER=gemini
+CLIP_FARMING_AI_MODELS=gemini-2.5-flash
+CLIP_FARMING_AI_KEY=your-key-here
 ```
 
-| `CLIPKONTRAST_AI_PROVIDER` | Service | Where to get a key |
+| `CLIP_FARMING_AI_PROVIDER` | Service | Where to get a key |
 |---|---|---|
 | `gemini` | Google Gemini | https://aistudio.google.com/apikey |
 | `openai` | OpenAI | https://platform.openai.com/api-keys |
@@ -127,9 +125,9 @@ CLIPKONTRAST_AI_KEY=your-key-here
 | `openrouter` | OpenRouter (many models, one key) | https://openrouter.ai/keys |
 | `anthropic` | Claude | https://console.anthropic.com |
 | `ollama` | A model on your own machine, no key | https://ollama.com |
-| `custom` | Any OpenAI-compatible address — also set `CLIPKONTRAST_AI_BASE_URL` | — |
+| `custom` | Any OpenAI-compatible address — also set `CLIP_FARMING_AI_BASE_URL` | — |
 
-`CLIPKONTRAST_AI_MODELS` is the model ID exactly as the service names it. Several IDs separated by commas are tried in order, giving you a fallback. A fast, inexpensive model is the right choice — a one-hour video uses about four requests.
+`CLIP_FARMING_AI_MODELS` is the model ID exactly as the service names it. Several IDs separated by commas are tried in order, giving you a fallback. A fast, inexpensive model is the right choice — a one-hour video uses about four requests.
 
 Speech to text runs on your own machine; audio never leaves it.
 
@@ -141,11 +139,11 @@ Everything is configured through environment variables, normally in a `.env` fil
 
 | Setting | What it is for |
 |---|---|
-| `CLIPKONTRAST_AI_PROVIDER`, `CLIPKONTRAST_AI_MODELS`, `CLIPKONTRAST_AI_KEY` | The AI that picks clips and writes titles (or set it in the dashboard) |
-| `CLIPKONTRAST_ACCOUNTS` | `1` makes everyone sign in — use it on any server others can reach |
+| `CLIP_FARMING_AI_PROVIDER`, `CLIP_FARMING_AI_MODELS`, `CLIP_FARMING_AI_KEY` | The AI that picks clips and writes titles (or set it in the dashboard) |
+| `CLIP_FARMING_ACCOUNTS` | `1` makes everyone sign in — use it on any server others can reach |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional: Sign in with Google and connect YouTube |
-| `CLIPKONTRAST_SMTP_*`, `CLIPKONTRAST_MAIL_FROM` | Optional: confirmation and password emails |
-| `CLIPKONTRAST_DATA` | Where videos, clips, and the database are kept (default: `./data`) |
+| `CLIP_FARMING_SMTP_*`, `CLIP_FARMING_MAIL_FROM` | Optional: confirmation and password emails |
+| `CLIP_FARMING_DATA` | Where videos, clips, and the database are kept (default: `./data`) |
 
 `.env`, the `secrets/` folder, and all user data are ignored by git. Keep keys there, never in the code.
 
@@ -153,7 +151,7 @@ Everything is configured through environment variables, normally in a `.env` fil
 
 ## Admins
 
-This only matters with accounts switched on (`CLIPKONTRAST_ACCOUNTS=1`). An account is an admin only when the database says so — no email address is special in the code and no web request can change a role. Run this on the machine that runs Clip Farming:
+This only matters with accounts switched on (`CLIP_FARMING_ACCOUNTS=1`). An account is an admin only when the database says so — no email address is special in the code and no web request can change a role. Run this on the machine that runs Clip Farming:
 
 ```
 python -m studio.admin grant you@example.com
@@ -179,7 +177,7 @@ Video work is done with **ffmpeg** and **yt-dlp**. Speech is transcribed with **
 
 ## Where your videos and clips are kept
 
-Everything Clip Farming keeps is in one folder: videos, clips, recordings, creators, settings, and the speech model. By default it is the `data` folder inside Clip Farming. **Settings → Storage** shows the folder, how much room its drive has, opens it in one click, and lets you move it to another drive. If the drive is nearly full, Clip Farming stops taking new videos until there is room. (`CLIPKONTRAST_DATA` in `.env` takes priority.)
+Everything Clip Farming keeps is in one folder: videos, clips, recordings, creators, settings, and the speech model. By default it is the `data` folder inside Clip Farming. **Settings → Storage** shows the folder, how much room its drive has, opens it in one click, and lets you move it to another drive. If the drive is nearly full, Clip Farming stops taking new videos until there is room. (`CLIP_FARMING_DATA` in `.env` takes priority.)
 
 ---
 
@@ -197,7 +195,7 @@ Then restart the server. With Docker:
 git pull && docker compose up -d --build
 ```
 
-Your `.env`, keys, and clips are not touched. Set `CLIPKONTRAST_UPDATE_CHECK=0` to turn the check off.
+Your `.env`, keys, and clips are not touched. Set `CLIP_FARMING_UPDATE_CHECK=0` to turn the check off.
 
 ---
 
