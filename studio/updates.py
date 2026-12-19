@@ -18,7 +18,7 @@ import httpx
 from . import config
 
 # Off unless CLIPKONTRAST_UPDATE_REPO is set: this copy is not its own git repository yet.
-REPO = (config.env("CLIPKONTRAST_UPDATE_REPO") or "").strip().strip("/")
+REPO = (config.env("CLIPKONTRAST_UPDATE_REPO") or "connectsonuabraham-web/clipping").strip().strip("/")
 BRANCH = (config.env("CLIPKONTRAST_UPDATE_BRANCH") or "main").strip()
 ON = config.env("CLIPKONTRAST_UPDATE_CHECK", "1") != "0" and bool(re.fullmatch(r"[\w.\-]+/[\w.\-]+", REPO))
 EVERY = 60
